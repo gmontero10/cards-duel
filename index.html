@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cards Duel - Yu-Gi-Oh Inspired Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Game Info Bar -->
+        <div id="game-info">
+            <div id="turn-indicator">Turn: <span id="turn-count">1</span> - <span id="current-phase">Draw Phase</span></div>
+            <div id="current-player">Your Turn</div>
+        </div>
+
+        <!-- Opponent's Side -->
+        <div id="opponent-side" class="player-side">
+            <div class="player-info">
+                <div class="player-name">Opponent</div>
+                <div class="life-points">
+                    <span class="lp-label">LP:</span>
+                    <span id="opponent-lp" class="lp-value">8000</span>
+                </div>
+                <div class="deck-info">
+                    <span>Deck: </span><span id="opponent-deck-count">40</span>
+                </div>
+            </div>
+
+            <!-- Opponent Hand (face down) -->
+            <div id="opponent-hand" class="hand"></div>
+
+            <!-- Opponent Field -->
+            <div class="field-row">
+                <div class="field-zone graveyard" id="opponent-graveyard" title="Opponent Graveyard">
+                    <span class="zone-label">GY</span>
+                    <span class="card-count">0</span>
+                </div>
+                <div class="monster-zones">
+                    <div class="card-zone monster-zone" data-zone="opponent-monster-0"></div>
+                    <div class="card-zone monster-zone" data-zone="opponent-monster-1"></div>
+                    <div class="card-zone monster-zone" data-zone="opponent-monster-2"></div>
+                    <div class="card-zone monster-zone" data-zone="opponent-monster-3"></div>
+                    <div class="card-zone monster-zone" data-zone="opponent-monster-4"></div>
+                </div>
+                <div class="field-zone deck" id="opponent-deck-zone" title="Opponent Deck">
+                    <span class="zone-label">DECK</span>
+                </div>
+            </div>
+            <div class="field-row">
+                <div class="field-zone extra-deck" id="opponent-extra" title="Opponent Extra Deck">
+                    <span class="zone-label">EX</span>
+                </div>
+                <div class="spell-trap-zones">
+                    <div class="card-zone spell-trap-zone" data-zone="opponent-spell-0"></div>
+                    <div class="card-zone spell-trap-zone" data-zone="opponent-spell-1"></div>
+                    <div class="card-zone spell-trap-zone" data-zone="opponent-spell-2"></div>
+                    <div class="card-zone spell-trap-zone" data-zone="opponent-spell-3"></div>
+                    <div class="card-zone spell-trap-zone" data-zone="opponent-spell-4"></div>
+                </div>
+                <div class="field-zone field-spell" id="opponent-field-spell" title="Opponent Field Spell">
+                    <span class="zone-label">FIELD</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Center Divider -->
+        <div id="field-divider"></div>
+
+        <!-- Player's Side -->
+        <div id="player-side" class="player-side">
+            <!-- Player Field -->
+            <div class="field-row">
+                <div class="field-zone field-spell" id="player-field-spell" title="Your Field Spell">
+                    <span class="zone-label">FIELD</span>
+                </div>
+                <div class="spell-trap-zones">
+                    <div class="card-zone spell-trap-zone" data-zone="player-spell-0"></div>
+                    <div class="card-zone spell-trap-zone" data-zone="player-spell-1"></div>
+                    <div class="card-zone spell-trap-zone" data-zone="player-spell-2"></div>
+                    <div class="card-zone spell-trap-zone" data-zone="player-spell-3"></div>
+                    <div class="card-zone spell-trap-zone" data-zone="player-spell-4"></div>
+                </div>
+                <div class="field-zone extra-deck" id="player-extra" title="Your Extra Deck">
+                    <span class="zone-label">EX</span>
+                </div>
+            </div>
+            <div class="field-row">
+                <div class="field-zone graveyard" id="player-graveyard" title="Your Graveyard">
+                    <span class="zone-label">GY</span>
+                    <span class="card-count">0</span>
+                </div>
+                <div class="monster-zones">
+                    <div class="card-zone monster-zone" data-zone="player-monster-0"></div>
+                    <div class="card-zone monster-zone" data-zone="player-monster-1"></div>
+                    <div class="card-zone monster-zone" data-zone="player-monster-2"></div>
+                    <div class="card-zone monster-zone" data-zone="player-monster-3"></div>
+                    <div class="card-zone monster-zone" data-zone="player-monster-4"></div>
+                </div>
+                <div class="field-zone deck" id="player-deck-zone" title="Your Deck">
+                    <span class="zone-label">DECK</span>
+                </div>
+            </div>
+
+            <!-- Player Hand -->
+            <div id="player-hand" class="hand"></div>
+
+            <div class="player-info">
+                <div class="player-name">You</div>
+                <div class="life-points">
+                    <span class="lp-label">LP:</span>
+                    <span id="player-lp" class="lp-value">8000</span>
+                </div>
+                <div class="deck-info">
+                    <span>Deck: </span><span id="player-deck-count">40</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase Controls -->
+        <div id="phase-controls">
+            <button id="btn-draw" class="phase-btn active">Draw</button>
+            <button id="btn-main" class="phase-btn">Main</button>
+            <button id="btn-battle" class="phase-btn">Battle</button>
+            <button id="btn-main2" class="phase-btn">Main 2</button>
+            <button id="btn-end" class="phase-btn">End Turn</button>
+        </div>
+
+        <!-- Action Menu (appears when clicking cards) -->
+        <div id="action-menu" class="hidden">
+            <button class="action-btn" data-action="summon">Normal Summon</button>
+            <button class="action-btn" data-action="set-monster">Set Monster</button>
+            <button class="action-btn" data-action="activate">Activate</button>
+            <button class="action-btn" data-action="set-spell">Set</button>
+            <button class="action-btn" data-action="attack">Attack</button>
+            <button class="action-btn" data-action="change-position">Change Position</button>
+            <button class="action-btn" data-action="cancel">Cancel</button>
+        </div>
+
+        <!-- Card Preview -->
+        <div id="card-preview" class="hidden">
+            <div id="preview-image"></div>
+            <div id="preview-info">
+                <div id="preview-name"></div>
+                <div id="preview-type"></div>
+                <div id="preview-stats"></div>
+                <div id="preview-description"></div>
+            </div>
+        </div>
+
+        <!-- Game Log -->
+        <div id="game-log">
+            <div id="log-header">Game Log</div>
+            <div id="log-content"></div>
+        </div>
+
+        <!-- Victory/Defeat Modal -->
+        <div id="game-over-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2 id="game-result"></h2>
+                <p id="game-result-reason"></p>
+                <button id="btn-new-game">New Game</button>
+            </div>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="modal">
+            <div class="modal-content">
+                <h1>Cards Duel</h1>
+                <p class="subtitle">A Yu-Gi-Oh Inspired Game</p>
+                <div class="rules-summary">
+                    <h3>Quick Rules:</h3>
+                    <ul>
+                        <li>Each player starts with 8000 Life Points</li>
+                        <li>Draw 1 card at the start of your turn</li>
+                        <li>Summon monsters to attack your opponent</li>
+                        <li>Use Spell and Trap cards for special effects</li>
+                        <li>Reduce your opponent's LP to 0 to win!</li>
+                    </ul>
+                </div>
+                <button id="btn-start-game">Start Duel!</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="cards.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

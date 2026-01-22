@@ -1,0 +1,736 @@
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+#game-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px;
+    position: relative;
+}
+
+/* Game Info Bar */
+#game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+#turn-indicator {
+    font-size: 1.1em;
+    color: #ffd700;
+}
+
+#current-player {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #4ade80;
+}
+
+/* Player Sides */
+.player-side {
+    padding: 10px;
+    border-radius: 10px;
+    margin: 5px 0;
+}
+
+#opponent-side {
+    background: rgba(139, 0, 0, 0.2);
+    border: 2px solid rgba(139, 0, 0, 0.5);
+}
+
+#player-side {
+    background: rgba(0, 100, 0, 0.2);
+    border: 2px solid rgba(0, 100, 0, 0.5);
+}
+
+/* Player Info */
+.player-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 15px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 8px;
+    margin: 5px 0;
+}
+
+.player-name {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.life-points {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.lp-label {
+    color: #aaa;
+}
+
+.lp-value {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #4ade80;
+    text-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
+}
+
+#opponent-lp {
+    color: #f87171;
+    text-shadow: 0 0 10px rgba(248, 113, 113, 0.5);
+}
+
+.deck-info {
+    color: #aaa;
+}
+
+/* Field Divider */
+#field-divider {
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #ffd700, transparent);
+    margin: 10px 0;
+}
+
+/* Field Rows */
+.field-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+}
+
+/* Card Zones */
+.monster-zones,
+.spell-trap-zones {
+    display: flex;
+    gap: 8px;
+}
+
+.card-zone {
+    width: 80px;
+    height: 110px;
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.card-zone:hover {
+    border-color: rgba(255, 215, 0, 0.7);
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.card-zone.highlight {
+    border-color: #4ade80;
+    background: rgba(74, 222, 128, 0.2);
+    animation: pulse 1s infinite;
+}
+
+.card-zone.attack-target {
+    border-color: #f87171;
+    background: rgba(248, 113, 113, 0.2);
+    animation: pulse 0.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.monster-zone {
+    background: rgba(139, 92, 42, 0.2);
+}
+
+.spell-trap-zone {
+    background: rgba(0, 128, 128, 0.2);
+}
+
+/* Special Zones */
+.field-zone {
+    width: 70px;
+    height: 95px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.field-zone:hover {
+    border-color: rgba(255, 215, 0, 0.7);
+}
+
+.zone-label {
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: bold;
+}
+
+.card-count {
+    color: #ffd700;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.graveyard {
+    background: rgba(128, 0, 128, 0.3);
+}
+
+.deck {
+    background: rgba(0, 0, 139, 0.3);
+}
+
+.extra-deck {
+    background: rgba(75, 0, 130, 0.3);
+}
+
+.field-spell {
+    background: rgba(0, 100, 0, 0.3);
+}
+
+/* Hand */
+.hand {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    min-height: 120px;
+    padding: 10px;
+    flex-wrap: wrap;
+}
+
+#opponent-hand {
+    margin-bottom: 5px;
+}
+
+#player-hand {
+    margin-top: 5px;
+}
+
+/* Cards */
+.card {
+    width: 80px;
+    height: 110px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    z-index: 10;
+}
+
+.card.selected {
+    transform: translateY(-15px) scale(1.1);
+    box-shadow: 0 0 20px #ffd700;
+    z-index: 20;
+}
+
+.card.can-attack {
+    box-shadow: 0 0 15px #4ade80;
+}
+
+.card.attacking {
+    animation: attack-animation 0.5s ease;
+}
+
+@keyframes attack-animation {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-30px) scale(1.2); }
+    100% { transform: translateY(0); }
+}
+
+/* Card Face */
+.card-face {
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 3px solid;
+}
+
+/* Monster Card */
+.card.monster .card-face {
+    background: linear-gradient(180deg, #c9a227 0%, #8b6914 100%);
+    border-color: #ffd700;
+}
+
+.card.monster.effect .card-face {
+    background: linear-gradient(180deg, #d4763c 0%, #8b4513 100%);
+    border-color: #ff8c00;
+}
+
+/* Spell Card */
+.card.spell .card-face {
+    background: linear-gradient(180deg, #2e8b57 0%, #1a5235 100%);
+    border-color: #3cb371;
+}
+
+/* Trap Card */
+.card.trap .card-face {
+    background: linear-gradient(180deg, #9932cc 0%, #4b0082 100%);
+    border-color: #da70d6;
+}
+
+/* Card Back */
+.card.face-down .card-face,
+.card-back {
+    background: linear-gradient(135deg, #2c1810 0%, #4a2c17 50%, #2c1810 100%);
+    border-color: #8b4513;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-back::after {
+    content: "?";
+    font-size: 2em;
+    color: #ffd700;
+    text-shadow: 0 0 10px #ffd700;
+}
+
+.card.face-down .card-face::after {
+    content: "?";
+    font-size: 2em;
+    color: #ffd700;
+    text-shadow: 0 0 10px #ffd700;
+}
+
+/* Card Layout */
+.card-image {
+    height: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2em;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.card-name {
+    font-size: 0.55em;
+    font-weight: bold;
+    padding: 2px 4px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.5);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 2px;
+    font-size: 0.6em;
+    font-weight: bold;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.card-atk {
+    color: #f87171;
+}
+
+.card-def {
+    color: #60a5fa;
+}
+
+.card-level {
+    display: flex;
+    justify-content: center;
+    padding: 2px;
+    gap: 1px;
+}
+
+.star {
+    color: #ffd700;
+    font-size: 0.5em;
+}
+
+/* Defense Position */
+.card.defense {
+    transform: rotate(90deg);
+}
+
+.card.defense:hover {
+    transform: rotate(90deg) translateX(-10px) scale(1.05);
+}
+
+/* Phase Controls */
+#phase-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.phase-btn {
+    padding: 10px 20px;
+    font-size: 1em;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.1);
+    color: #aaa;
+}
+
+.phase-btn:hover:not(:disabled) {
+    background: rgba(255, 215, 0, 0.3);
+    color: #fff;
+}
+
+.phase-btn.active {
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    color: #000;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+.phase-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Action Menu */
+#action-menu {
+    position: fixed;
+    background: rgba(20, 20, 40, 0.95);
+    border: 2px solid #ffd700;
+    border-radius: 10px;
+    padding: 10px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#action-menu.hidden {
+    display: none;
+}
+
+.action-btn {
+    padding: 8px 15px;
+    font-size: 0.9em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.action-btn:hover {
+    background: rgba(255, 215, 0, 0.3);
+}
+
+.action-btn[data-action="cancel"] {
+    background: rgba(248, 113, 113, 0.3);
+    margin-top: 5px;
+}
+
+/* Card Preview */
+#card-preview {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 200px;
+    background: rgba(20, 20, 40, 0.95);
+    border: 2px solid #ffd700;
+    border-radius: 10px;
+    padding: 15px;
+    z-index: 50;
+}
+
+#card-preview.hidden {
+    display: none;
+}
+
+#preview-image {
+    width: 100%;
+    height: 150px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4em;
+    margin-bottom: 10px;
+}
+
+#preview-name {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #ffd700;
+    margin-bottom: 5px;
+}
+
+#preview-type {
+    font-size: 0.9em;
+    color: #aaa;
+    margin-bottom: 5px;
+}
+
+#preview-stats {
+    font-size: 1em;
+    margin-bottom: 10px;
+}
+
+#preview-stats .atk {
+    color: #f87171;
+}
+
+#preview-stats .def {
+    color: #60a5fa;
+}
+
+#preview-description {
+    font-size: 0.8em;
+    color: #ccc;
+    line-height: 1.4;
+}
+
+/* Game Log */
+#game-log {
+    position: fixed;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 200px;
+    max-height: 400px;
+    background: rgba(20, 20, 40, 0.95);
+    border: 2px solid #4ade80;
+    border-radius: 10px;
+    overflow: hidden;
+    z-index: 50;
+}
+
+#log-header {
+    padding: 10px;
+    background: rgba(74, 222, 128, 0.3);
+    font-weight: bold;
+    text-align: center;
+}
+
+#log-content {
+    padding: 10px;
+    max-height: 350px;
+    overflow-y: auto;
+    font-size: 0.8em;
+}
+
+.log-entry {
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.log-entry:last-child {
+    border-bottom: none;
+}
+
+.log-entry.damage {
+    color: #f87171;
+}
+
+.log-entry.summon {
+    color: #ffd700;
+}
+
+.log-entry.spell {
+    color: #3cb371;
+}
+
+.log-entry.trap {
+    color: #da70d6;
+}
+
+.log-entry.phase {
+    color: #60a5fa;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border: 3px solid #ffd700;
+    border-radius: 15px;
+    padding: 40px;
+    text-align: center;
+    max-width: 500px;
+}
+
+.modal-content h1 {
+    font-size: 2.5em;
+    color: #ffd700;
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.modal-content h2 {
+    font-size: 2em;
+    margin-bottom: 15px;
+}
+
+.modal-content .subtitle {
+    font-size: 1.2em;
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+.rules-summary {
+    text-align: left;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.rules-summary h3 {
+    color: #ffd700;
+    margin-bottom: 10px;
+}
+
+.rules-summary ul {
+    list-style-position: inside;
+    color: #ccc;
+}
+
+.rules-summary li {
+    margin: 8px 0;
+}
+
+#btn-start-game,
+#btn-new-game {
+    padding: 15px 40px;
+    font-size: 1.3em;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    color: #000;
+    transition: all 0.3s ease;
+}
+
+#btn-start-game:hover,
+#btn-new-game:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+}
+
+/* Victory/Defeat specific */
+#game-result.victory {
+    color: #4ade80;
+}
+
+#game-result.defeat {
+    color: #f87171;
+}
+
+/* Damage Animation */
+.damage-flash {
+    animation: damage-flash 0.5s ease;
+}
+
+@keyframes damage-flash {
+    0%, 100% { background-color: transparent; }
+    50% { background-color: rgba(248, 113, 113, 0.5); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 215, 0, 0.5);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 215, 0, 0.7);
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+    #card-preview,
+    #game-log {
+        display: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .card-zone {
+        width: 60px;
+        height: 85px;
+    }
+
+    .card {
+        width: 60px;
+        height: 85px;
+    }
+
+    .field-zone {
+        width: 50px;
+        height: 70px;
+        font-size: 0.6em;
+    }
+
+    .phase-btn {
+        padding: 8px 12px;
+        font-size: 0.8em;
+    }
+}
