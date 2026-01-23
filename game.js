@@ -1150,34 +1150,25 @@ class CardsDuel {
         el.className = `card ${card.type}`;
         if (card.monsterType === MonsterType.EFFECT) el.classList.add('effect');
         if (faceDown) el.classList.add('face-down');
+        if (!faceDown) el.classList.add('with-image');
         if (card.selected) el.classList.add('selected');
 
         if (faceDown) {
             el.innerHTML = '<div class="card-face"></div>';
         } else {
-            let statsHtml = '';
-            if (card.type === CardType.MONSTER) {
-                const currentATK = card.atk + (card.atkModifier || 0);
-                const currentDEF = card.def + (card.defModifier || 0);
-                statsHtml = `
-                    <div class="card-level">${'★'.repeat(card.level)}</div>
-                    <div class="card-stats">
-                        <span class="card-atk">ATK ${currentATK}</span>
-                        <span class="card-def">DEF ${currentDEF}</span>
-                    </div>
-                `;
-            }
-
+            const imagePath = this.getCardImagePath(card);
             el.innerHTML = `
                 <div class="card-face">
-                    <div class="card-image">${card.icon}</div>
-                    <div class="card-name">${card.name}</div>
-                    ${statsHtml}
+                    <img class="card-image" src="${imagePath}" alt="${card.name}">
                 </div>
             `;
         }
 
         return el;
+    }
+
+    getCardImagePath(card) {
+        return `images/${encodeURIComponent(card.name)}.png`;
     }
 
     showCardPreview(card) {
@@ -1188,7 +1179,7 @@ class CardsDuel {
         const previewStats = document.getElementById('preview-stats');
         const previewDesc = document.getElementById('preview-description');
 
-        previewImage.textContent = card.icon;
+        previewImage.innerHTML = `<img src="${this.getCardImagePath(card)}" alt="${card.name}">`;
         previewName.textContent = card.name;
 
         let typeText = card.type.charAt(0).toUpperCase() + card.type.slice(1);
