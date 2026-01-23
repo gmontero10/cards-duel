@@ -1168,9 +1168,12 @@ class CardsDuel {
                 `;
             }
 
+            const cardImage = card.image
+                ? `<img src="${card.image}" alt="${card.name}">`
+                : card.icon;
             el.innerHTML = `
                 <div class="card-face">
-                    <div class="card-image">${card.icon}</div>
+                    <div class="card-image">${cardImage}</div>
                     <div class="card-name">${card.name}</div>
                     ${statsHtml}
                 </div>
@@ -1188,7 +1191,11 @@ class CardsDuel {
         const previewStats = document.getElementById('preview-stats');
         const previewDesc = document.getElementById('preview-description');
 
-        previewImage.textContent = card.icon;
+        if (card.image) {
+            previewImage.innerHTML = `<img src="${card.image}" alt="${card.name}">`;
+        } else {
+            previewImage.textContent = card.icon;
+        }
         previewName.textContent = card.name;
 
         let typeText = card.type.charAt(0).toUpperCase() + card.type.slice(1);

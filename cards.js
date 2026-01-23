@@ -35,6 +35,15 @@ const Attribute = {
     WIND: 'WIND'
 };
 
+const CARD_IMAGE_OVERRIDES = {
+    'dark-hole': 'Black Hole.png'
+};
+
+function getCardImagePath(cardData) {
+    const fileName = CARD_IMAGE_OVERRIDES[cardData.id] || `${cardData.name}.png`;
+    return `images/${encodeURIComponent(fileName)}`;
+}
+
 // Card Database
 const CARD_DATABASE = {
     // ============ MONSTER CARDS ============
@@ -559,6 +568,7 @@ function createCard(cardId) {
     // Return a copy to avoid modifying the database
     return {
         ...cardData,
+        image: getCardImagePath(cardData),
         instanceId: `${cardId}-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
         position: 'attack', // 'attack' or 'defense'
         faceDown: false,
