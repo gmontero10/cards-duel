@@ -50,7 +50,8 @@ const CARD_DATABASE = {
         atk: 1800,
         def: 1200,
         description: 'A fierce warrior who wields the power of dragons in battle.',
-        icon: '🐉'
+        icon: '🐉',
+        image: 'images/Dragon Warrior.png'
     },
     'shadow-knight': {
         id: 'shadow-knight',
@@ -62,7 +63,8 @@ const CARD_DATABASE = {
         atk: 1700,
         def: 1400,
         description: 'A knight from the realm of shadows, cloaked in eternal darkness.',
-        icon: '⚔️'
+        icon: '⚔️',
+        image: 'images/Shadow Knight.png'
     },
     'thunder-beast': {
         id: 'thunder-beast',
@@ -74,7 +76,8 @@ const CARD_DATABASE = {
         atk: 1600,
         def: 1500,
         description: 'A legendary beast that commands lightning and storms.',
-        icon: '⚡'
+        icon: '⚡',
+        image: 'images/Thunder Beast.png'
     },
     'aqua-serpent': {
         id: 'aqua-serpent',
@@ -86,7 +89,8 @@ const CARD_DATABASE = {
         atk: 1500,
         def: 1700,
         description: 'A majestic sea serpent that rules the ocean depths.',
-        icon: '🐍'
+        icon: '🐍',
+        image: 'images/Aqua Serpent.png'
     },
     'forest-guardian': {
         id: 'forest-guardian',
@@ -98,7 +102,8 @@ const CARD_DATABASE = {
         atk: 1400,
         def: 1800,
         description: 'An ancient spirit that protects the sacred forest.',
-        icon: '🌲'
+        icon: '🌲',
+        image: 'images/Forest Guardian.png'
     },
     'wind-falcon': {
         id: 'wind-falcon',
@@ -110,7 +115,8 @@ const CARD_DATABASE = {
         atk: 1400,
         def: 1000,
         description: 'A swift falcon that soars through the skies with incredible speed.',
-        icon: '🦅'
+        icon: '🦅',
+        image: 'images/Wind Falcon.png'
     },
     'stone-golem': {
         id: 'stone-golem',
@@ -122,7 +128,8 @@ const CARD_DATABASE = {
         atk: 1300,
         def: 2000,
         description: 'A massive golem made of enchanted stone, nearly indestructible.',
-        icon: '🗿'
+        icon: '🗿',
+        image: 'images/Stone Golem.png'
     },
     'flame-imp': {
         id: 'flame-imp',
@@ -134,7 +141,8 @@ const CARD_DATABASE = {
         atk: 1000,
         def: 600,
         description: 'A mischievous imp that plays with fire.',
-        icon: '🔥'
+        icon: '🔥',
+        image: 'images/Flame Imp.png'
     },
     'ice-fairy': {
         id: 'ice-fairy',
@@ -146,7 +154,8 @@ const CARD_DATABASE = {
         atk: 1100,
         def: 1300,
         description: 'A delicate fairy born from eternal ice.',
-        icon: '❄️'
+        icon: '❄️',
+        image: 'images/Ice Fairy.png'
     },
     'dark-bat': {
         id: 'dark-bat',
@@ -158,7 +167,8 @@ const CARD_DATABASE = {
         atk: 900,
         def: 700,
         description: 'A bat that lurks in the darkest caves.',
-        icon: '🦇'
+        icon: '🦇',
+        image: 'images/Dark Bat.png'
     },
 
     // Effect Monsters (Level 1-4)
@@ -173,6 +183,7 @@ const CARD_DATABASE = {
         def: 800,
         description: 'When this card destroys a monster by battle: Draw 1 card.',
         icon: '🎭',
+        image: 'images/Spell Thief.png',
         effect: {
             trigger: 'onDestroy',
             action: 'drawCard',
@@ -190,6 +201,7 @@ const CARD_DATABASE = {
         def: 1600,
         description: 'When summoned: Gain 500 Life Points.',
         icon: '👼',
+        image: 'images/Healing Angel.png',
         effect: {
             trigger: 'onSummon',
             action: 'gainLP',
@@ -207,6 +219,7 @@ const CARD_DATABASE = {
         def: 0,
         description: 'This card cannot be changed to Defense Position.',
         icon: '👹',
+        image: 'images/Berserker Ogre.png',
         effect: {
             trigger: 'continuous',
             action: 'cannotDefend'
@@ -223,6 +236,7 @@ const CARD_DATABASE = {
         def: 1500,
         description: 'Once per turn: You can switch this card\'s ATK and DEF until end of turn.',
         icon: '🪞',
+        image: 'images/Mirror Mage.png',
         effect: {
             trigger: 'activated',
             action: 'swapStats',
@@ -240,6 +254,7 @@ const CARD_DATABASE = {
         def: 500,
         description: 'When this card inflicts battle damage: Opponent loses 300 additional LP.',
         icon: '🕷️',
+        image: 'images/Poison Spider.png',
         effect: {
             trigger: 'onDamage',
             action: 'burnLP',
@@ -259,6 +274,7 @@ const CARD_DATABASE = {
         def: 2000,
         description: 'A mighty dragon born from the flames of the underworld.',
         icon: '🔥',
+        image: 'images/Inferno Dragon.png',
         tributesRequired: 1
     },
     'ocean-titan': {
@@ -272,6 +288,7 @@ const CARD_DATABASE = {
         def: 1800,
         description: 'An ancient titan that commands the seven seas.',
         icon: '🌊',
+        image: 'images/Ocean Titan.png',
         tributesRequired: 1
     },
     'vampire-lord': {
@@ -285,6 +302,7 @@ const CARD_DATABASE = {
         def: 1500,
         description: 'When this card inflicts battle damage: Opponent discards 1 card.',
         icon: '🧛',
+        image: 'images/Vampire Lord.png',
         tributesRequired: 1,
         effect: {
             trigger: 'onDamage',
@@ -305,6 +323,7 @@ const CARD_DATABASE = {
         def: 2500,
         description: 'The legendary dragon that rules the heavens above.',
         icon: '✨',
+        image: 'images/Celestial Dragon.png',
         tributesRequired: 2
     },
     'doom-reaper': {
@@ -318,6 +337,7 @@ const CARD_DATABASE = {
         def: 2100,
         description: 'When summoned: Destroy 1 monster your opponent controls.',
         icon: '💀',
+        image: 'images/Doom Reaper.png',
         tributesRequired: 2,
         effect: {
             trigger: 'onSummon',
@@ -336,6 +356,7 @@ const CARD_DATABASE = {
         spellType: SpellType.NORMAL,
         description: 'Destroy 1 monster on the field.',
         icon: '💥',
+        image: 'images/Mystic Blast.png',
         effect: {
             action: 'destroyMonster',
             target: 'any',
@@ -349,6 +370,7 @@ const CARD_DATABASE = {
         spellType: SpellType.NORMAL,
         description: 'One monster you control gains 500 ATK until end of turn.',
         icon: '⚡',
+        image: 'images/Power Surge.png',
         effect: {
             action: 'boostATK',
             target: 'own',
@@ -363,6 +385,7 @@ const CARD_DATABASE = {
         spellType: SpellType.NORMAL,
         description: 'Gain 1000 Life Points.',
         icon: '💚',
+        image: 'images/Healing Light.png',
         effect: {
             action: 'gainLP',
             value: 1000
@@ -375,6 +398,7 @@ const CARD_DATABASE = {
         spellType: SpellType.NORMAL,
         description: 'Draw 2 cards from your deck.',
         icon: '🃏',
+        image: 'images/Card of Greed.png',
         effect: {
             action: 'drawCard',
             value: 2
@@ -387,6 +411,7 @@ const CARD_DATABASE = {
         spellType: SpellType.NORMAL,
         description: 'Special Summon 1 monster from your Graveyard.',
         icon: '♻️',
+        image: 'images/Monster Rebirth.png',
         effect: {
             action: 'reviveMonster',
             target: 'ownGraveyard'
@@ -399,6 +424,7 @@ const CARD_DATABASE = {
         spellType: SpellType.NORMAL,
         description: 'Destroy all monsters on the field.',
         icon: '🕳️',
+        image: 'images/Black Hole.png',
         effect: {
             action: 'destroyAllMonsters'
         }
@@ -410,6 +436,7 @@ const CARD_DATABASE = {
         spellType: SpellType.QUICKPLAY,
         description: 'Target monster can attack directly this turn.',
         icon: '💨',
+        image: 'images/Quick Attack.png',
         effect: {
             action: 'directAttack',
             target: 'ownMonster'
@@ -422,6 +449,7 @@ const CARD_DATABASE = {
         spellType: SpellType.QUICKPLAY,
         description: 'One monster you control gains 1000 DEF until end of turn.',
         icon: '🛡️',
+        image: 'images/Shield Wall.png',
         effect: {
             action: 'boostDEF',
             target: 'own',
@@ -436,6 +464,7 @@ const CARD_DATABASE = {
         spellType: SpellType.EQUIP,
         description: 'Equipped monster gains 700 ATK.',
         icon: '🗡️',
+        image: 'images/Sword of Power.png',
         effect: {
             action: 'equipBoostATK',
             value: 700
@@ -448,6 +477,7 @@ const CARD_DATABASE = {
         spellType: SpellType.FIELD,
         description: 'All FIRE monsters gain 300 ATK. All WATER monsters lose 300 ATK.',
         icon: '🏜️',
+        image: 'images/Burning Land.png',
         effect: {
             action: 'fieldEffect',
             boost: { attribute: Attribute.FIRE, atk: 300 },
@@ -464,6 +494,7 @@ const CARD_DATABASE = {
         trapType: TrapType.NORMAL,
         description: 'When an opponent\'s monster attacks: Destroy all Attack Position monsters your opponent controls.',
         icon: '🪞',
+        image: 'images/Mirror Force.png',
         effect: {
             trigger: 'onOpponentAttack',
             action: 'destroyAllAttackPosition',
@@ -477,6 +508,7 @@ const CARD_DATABASE = {
         trapType: TrapType.NORMAL,
         description: 'When your opponent summons a monster with 1000+ ATK: Destroy that monster.',
         icon: '🕳️',
+        image: 'images/Trap Hole.png',
         effect: {
             trigger: 'onOpponentSummon',
             condition: { minATK: 1000 },
@@ -491,6 +523,7 @@ const CARD_DATABASE = {
         trapType: TrapType.NORMAL,
         description: 'When an opponent\'s monster attacks: Negate the attack and inflict damage equal to attacker\'s ATK.',
         icon: '🎯',
+        image: 'images/Magic Cylinder.png',
         effect: {
             trigger: 'onOpponentAttack',
             action: 'negateAndBurn'
@@ -503,6 +536,7 @@ const CARD_DATABASE = {
         trapType: TrapType.NORMAL,
         description: 'Gain Life Points equal to the ATK of one monster your opponent controls.',
         icon: '💫',
+        image: 'images/Life Barrier.png',
         effect: {
             trigger: 'manual',
             action: 'gainLPFromOpponentATK'
@@ -515,6 +549,7 @@ const CARD_DATABASE = {
         trapType: TrapType.COUNTER,
         description: 'When your opponent activates a Spell: Negate its activation and destroy it.',
         icon: '🚫',
+        image: 'images/Counter Strike.png',
         effect: {
             trigger: 'onOpponentSpell',
             action: 'negateSpell'
@@ -527,6 +562,7 @@ const CARD_DATABASE = {
         trapType: TrapType.NORMAL,
         description: 'One monster you control gains 500 ATK until end of turn.',
         icon: '📯',
+        image: 'images/Reinforcements.png',
         effect: {
             trigger: 'manual',
             action: 'boostATK',
@@ -541,6 +577,7 @@ const CARD_DATABASE = {
         trapType: TrapType.CONTINUOUS,
         description: 'Target 1 opponent\'s monster; it loses 700 ATK and cannot attack.',
         icon: '⛓️',
+        image: 'images/Shadow Spell.png',
         effect: {
             trigger: 'manual',
             action: 'weakenAndDisable',
